@@ -6,15 +6,7 @@
 parameters:
 
 services:
-    # default configuration for services in *this* file 
     
-    custom_password_strength_estimator:
-        class: App\Validator\CustomPasswordStrengthEstimator
-
-        Symfony\Component\Validator\Constraints\PasswordStrengthValidator:
-            arguments: [ !closure '@custom_password_strength_estimator' ]
-            
-            
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.

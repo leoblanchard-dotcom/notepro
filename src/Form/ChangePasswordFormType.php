@@ -43,9 +43,17 @@ class ChangePasswordFormType extends AbstractType
                 'first_options' => [
                     'constraints' => [
                         new NotBlank([
-                            'message' => 'Saisissez un mot de passe',
+                            'message' => 'Saisissez un mot de passe avec plus de 12 caractere',
                         ]),
                     ],
+
+                'passwordexigence' => [
+        'constraints' => [
+            new PasswordStrength([
+                'message' => 'Saisissez un mot de passe',
+            ]),
+        ],
+
                     'label' => 'Nouveau mot de passe',
                     'attr' => [
                         'placeholder' => 'Nouveau mot de passe',
@@ -59,7 +67,8 @@ class ChangePasswordFormType extends AbstractType
                 // Instead of being set onto the object directly,
                 // this is read and encoded in the controller
                 'mapped' => false,
-            ])
+            ]])
+
         ;
     }
 
