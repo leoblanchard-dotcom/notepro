@@ -13,6 +13,7 @@ use Doctrine\ORM\Mapping\InheritanceType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Validator\Constraints\PasswordStrength;
 
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -52,6 +53,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $passwordChangeDate = null;
 
+    #[Assert\PasswordStrength(
+        minScore: PasswordStrength::STRENGTH_VERY_STRONG, // Very strong password required
+    )]
+    protected $rawPassword;
     public function __construct()
     {
         $this->previousPasswords = new ArrayCollection();
