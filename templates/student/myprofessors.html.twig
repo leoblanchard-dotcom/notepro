@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes profs{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h1>Mes profs ({{ student.classLevel ? student.classLevel.label : 'Classe non définie' }})</h1>
+
+        <table class="table">
+            <thead>
+            <tr>
+                <th scope="col">Nom</th>
+                <th scope="col">Email</th>
+                <th scope="col">Matières</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for professor in professors %}
+                <tr>
+                    <td>{{ professor.name }}</td>
+                    <td>{{ professor.email }}</td>
+                    <td>
+                        {% for subject in professor.subjects %}
+                            {{ subject.label }}{% if not loop.last %}, {% endif %}
+                        {% else %}
+                            -
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3">Aucun professeur pour votre classe.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
