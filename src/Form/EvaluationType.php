@@ -4,6 +4,7 @@ namespace App\Form;
 
 use App\Entity\ClassLevel;
 use App\Entity\Evaluation;
+use App\Entity\EvaluationCategory;
 use App\Entity\Professor;
 use App\Entity\Subject;
 use App\Repository\ClassLevelRepository;
@@ -33,6 +34,15 @@ class EvaluationType extends AbstractType
             ])
             ->add('label', TextType::class, [
                 'label' => 'Titre de l\'évaluation'
+            ])
+            ->add('category', EntityType::class, [
+                'class' => EvaluationCategory::class,
+                'label' => 'Catégorie',
+                'choice_label' => 'label',
+                'placeholder' => '— Aucune —',
+                'required' => false,
+                'expanded' => false,
+                'multiple' => false,
             ])
             ->add('bareme', IntegerType::class, [
                 'label' => 'Barème (/20, /10, ...)',

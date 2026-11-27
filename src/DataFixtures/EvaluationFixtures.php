@@ -4,6 +4,7 @@ namespace App\DataFixtures;
 
 use App\Entity\ClassLevel;
 use App\Entity\Evaluation;
+use App\Entity\EvaluationCategory;
 use App\Entity\Professor;
 use App\Entity\Subject;
 use App\Entity\User;
@@ -32,6 +33,10 @@ class EvaluationFixtures extends Fixture implements DependentFixtureInterface
                         $eval->setProfessor($professor);
                         $eval->setSubject($subject);
                         $eval->setClassLevel($classLevel);
+                        $eval->setCategory($this->getReference(
+                            'evaluation_category_' . $faker->numberBetween(1, count(EvaluationCategoryFixtures::CATEGORIES)),
+                            EvaluationCategory::class
+                        ));
 
                         $manager->persist($eval);
                         $this->addReference('evaluation_' . $counter++, $eval);
@@ -48,6 +53,7 @@ class EvaluationFixtures extends Fixture implements DependentFixtureInterface
             ClassLevelFixtures::class,
             SubjectFixtures::class,
             UserFixtures::class,
+            EvaluationCategoryFixtures::class,
         ];
     }
 }

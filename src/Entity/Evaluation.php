@@ -37,6 +37,10 @@ class Evaluation
     #[ORM\JoinColumn(nullable: false)]
     private ?ClassLevel $classLevel = null;
 
+    #[ORM\ManyToOne(inversedBy: 'evaluations')]
+    #[ORM\JoinColumn(nullable: true)]
+    private ?EvaluationCategory $category = null;
+
     #[ORM\OneToMany(mappedBy: 'evaluation', targetEntity: Grade::class, orphanRemoval: true)]
     private Collection $grades;
 
@@ -122,6 +126,18 @@ class Evaluation
         return $this;
     }
 
+    public function getCategory(): ?EvaluationCategory
+    {
+        return $this->category;
+    }
+
+    public function setCategory(?EvaluationCategory $category): static
+    {
+        $this->category = $category;
+
+        return $this;
+    }
+
     /**
      * @return Collection<int, Grade>
      */
@@ -160,5 +176,23 @@ class Evaluation
             }
         }
         return null;
+    }
+
+    /**
+     * Moyenne des notes de l'évaluation (toutes les notes sont sur le même barème).
+     */
+    public function getAverageGrade(): ?float
+    {
+        $sum = 0;
+        $count = 0;
+        foreach ($this->getGrades() as $grade) {
+            if ($grade->getGrade() === null) {
+                continue;
+            }
+            $sum += (float) $grade->getGrade();
+            $count++;
+        }
+
+        return $count > 0 ? round($sum / $count, 2) : null;
     }
 }

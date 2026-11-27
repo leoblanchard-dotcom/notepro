@@ -24,4 +24,13 @@
         </tbody>
     </table>
 
+    {% set average = student.averageGrade %}
+    <p class="fw-bold">
+        {% if average is not null %}
+            Moyenne générale : {{ average }}/20
+        {% else %}
+            Aucune note pour le moment.
+        {% endif %}
+    </p>
+
 {% endblock %}

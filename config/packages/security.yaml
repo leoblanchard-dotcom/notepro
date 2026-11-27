@@ -41,6 +41,7 @@ security:
         ROLE_ADMIN: [ROLE_PROFESSOR, ROLE_STUDENT]
     
     access_control:
+        - { path: ^/configprof, roles: ROLE_ADMIN }
         # - { path: ^/admin, roles: ROLE_ADMIN }
         # - { path: ^/profile, roles: ROLE_USER }
 

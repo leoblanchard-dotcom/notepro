@@ -74,4 +74,47 @@ class Student extends User
         }
         return null;
     }
+
+    /**
+     * Moyenne générale de l'étudiant : chaque note est ramenée sur 20
+     * selon le barème de son évaluation, puis on en fait la moyenne.
+     */
+    public function getAverageGrade(): ?float
+    {
+        $sum = 0;
+        $count = 0;
+        foreach ($this->getGrades() as $grade) {
+            $evaluation = $grade->getEvaluation();
+            if ($grade->getGrade() === null || $evaluation === null || !$evaluation->getBareme()) {
+                continue;
+            }
+            $sum += ((float) $grade->getGrade()) / $evaluation->getBareme() * 20;
+            $count++;
+        }
+
+        return $count > 0 ? round($sum / $count, 2) : null;
+    }
+
+    /**
+     * Moyenne de l'étudiant pour une matière : chaque note est ramenée sur 20
+     * selon le barème de son évaluation, puis on en fait la moyenne.
+     */
+    public function getAverageBySubject(Subject $subject): ?float
+    {
+        $sum = 0;
+        $count = 0;
+        foreach ($this->getGrades() as $grade) {
+            $evaluation = $grade->getEvaluation();
+            if ($grade->getGrade() === null || $evaluation === null || !$evaluation->getBareme()) {
+                continue;
+            }
+            if ($evaluation->getSubject() !== $subject) {
+                continue;
+            }
+            $sum += ((float) $grade->getGrade()) / $evaluation->getBareme() * 20;
+            $count++;
+        }
+
+        return $count > 0 ? round($sum / $count, 2) : null;
+    }
 }

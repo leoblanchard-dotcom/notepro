@@ -45,6 +45,11 @@ class ChangePasswordFormType extends AbstractType
                         new NotBlank([
                             'message' => 'Saisissez un mot de passe',
                         ]),
+                        // entropie minimale de 60 (cf. PasswordStrengthValidator::estimateStrength)
+                        new PasswordStrength([
+                            'minScore' => PasswordStrength::STRENGTH_WEAK,
+                            'message' => 'Le mot de passe est trop faible : son entropie doit être supérieure ou égale à 60.',
+                        ]),
                     ],
                     'label' => 'Nouveau mot de passe',
                     'attr' => [

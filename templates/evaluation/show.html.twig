@@ -20,6 +20,10 @@
                 <td>{{ evaluation.label }}</td>
             </tr>
             <tr>
+                <th>Catégorie</th>
+                <td>{{ evaluation.category ? evaluation.category.label : '-' }}</td>
+            </tr>
+            <tr>
                 <th>Bareme</th>
                 <td>{{ evaluation.bareme }}</td>
             </tr>

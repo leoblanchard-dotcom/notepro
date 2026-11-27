@@ -11,10 +11,13 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
+#[Route('/configprof')]
+#[IsGranted('ROLE_ADMIN')]
 class ConfigProfController extends AbstractController
 {
-    #[Route('/configprof/{id}', name: 'app_config_prof')]
+    #[Route('/{id}', name: 'app_config_prof')]
     public function index(Request $request, EntityManagerInterface $entityManager, Professor $professor): Response
     {
         $formProfs = $this->createForm(ConfigProfType::class, $professor);
@@ -30,7 +33,7 @@ class ConfigProfController extends AbstractController
         ]);
     }
 
-    #[Route('/configprof/', name: 'app_config_prof_subject')]
+    #[Route('/', name: 'app_config_prof_subject')]
     public function configProfSubject(Request $request, EntityManagerInterface $entityManager, ?Professor $professor): Response
     {
         $formProfs = $this->createForm(ConfigProfType::class, $professor);

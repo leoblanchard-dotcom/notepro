@@ -112,4 +112,17 @@ class StudentController extends AbstractController
 
         ]);
     }
+
+    #[Route('/{id}/profs', name: 'app_student_profs', methods: ['GET'])]
+    public function professors(Student $student): Response
+    {
+        $professors = $student->getClassLevel()
+            ? $student->getClassLevel()->getProfessors()
+            : [];
+
+        return $this->render('student/myprofessors.html.twig', [
+            'student' => $student,
+            'professors' => $professors,
+        ]);
+    }
 }
